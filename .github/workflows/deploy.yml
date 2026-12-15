@@ -30,7 +30,7 @@ jobs:
       - run: python3 generate_html.py
       - run: python3 check_links.py
       - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: "./_site"
 
