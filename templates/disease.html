@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="disease">
+  <h1>{{ disease.title }}</h1>
+
+  <div class="disease-header">
+    {% if disease.bild %}
+    <img src="{{ disease.bild }}" alt="{{ disease.title }}" class="disease-image" />
+    {% endif %}
+    {% if disease.kurzbeschreibung %}
+    <p class="lead">{{ disease.kurzbeschreibung }}</p>
+    {% endif %}
+  </div>
+
+  {% if section_config %}
+  <nav class="disease-nav">
+    {% for section in section_config %}
+    <button class="{{ 'active' if section.key == default_key else '' }}" data-tab-target="{{ section.key }}">{{ section.label }}</button>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  <div class="disease-content">
+    {% for section in section_config %}
+    <div data-tab-panel="{{ section.key }}" {{ '' if section.key == default_key else 'hidden' }}>
+      {% if section.key == 'massnahmen' %}
+      <section class="content-section">
+        <h2>Übliche Maßnahmen</h2>
+        <ul>
+          {% for item in massnahmen_items %}
+          <li>
+            <strong>{{ item.title }}</strong>
+            {% if item.note %}<div class="note">{{ item.note }}</div>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% elif section.key == 'stichpunkte' %}
+      <section class="content-section">
+        <h2>Stichpunkte für ein Interview</h2>
+        <ul>
+          {% for item in stichpunkte_items %}
+          <li>
+            <strong>{{ item.title }}</strong>
+            {% if item.note %}<div class="note">{{ item.note }}</div>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% elif section.key == 'fakten' %}
+      {% for fakten_section in fakten_sections %}
+      <section class="content-section">
+        <h2>{{ fakten_section.title }}</h2>
+        <ul>
+          {% for item in fakten_section['items'] %}
+          <li class="{{ 'important-item' if item.is_important else '' }}">
+            {% if item.kind == 'var' %}
+            <strong>{{ item.content }}</strong>
+            {% if item.note %}<div class="note">{{ item.note }}</div>{% endif %}
+            {% else %}
+            {{ item.content }}
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+      {% elif section.key == 'links' %}
+      <section class="content-section">
+        <h2>Links</h2>
+        <ul>
+          {% for quelle in link_items %}
+          <li>
+            <a href="{{ quelle.webseite }}" target="_blank" rel="noopener noreferrer">{{ quelle.name }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% if not section_config %}
+    <div class="content-section">Für diese Krankheit sind noch keine Inhalte verfügbar.</div>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

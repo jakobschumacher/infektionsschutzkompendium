@@ -1,19 +1,27 @@
-# Dependabot: automatische woechentliche Abhaengigkeits-Updates
+# Dependabot: automatische monatliche Abhaengigkeits-Updates
 # Doku: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "monthly"
       time: "06:00"
       timezone: "Europe/Berlin"
     open-pull-requests-limit: 10
-    # Kleinere/Patch-Updates zu einem PR buendeln, damit weniger PRs entstehen
     groups:
-      npm-minor-patch:
+      pip-minor-patch:
         update-types:
           - "minor"
           - "patch"
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "06:00"
+      timezone: "Europe/Berlin"
     commit-message:
       prefix: "deps"

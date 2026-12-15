@@ -5,8 +5,9 @@
 - Source of truth is markdown/yaml in `_katalog`, `_querschnitt`, `_data/variablen.yml`.
 - Do not edit `public/data/*` manually unless you are fixing a broken release artifact.
 - After content changes always run:
-  - `npm run extract`
-  - `npm run build`
+  - `python3 extract_data.py`
+  - `python3 validate_data.py`
+  - `python3 generate_html.py`
 
 ## Data rules
 

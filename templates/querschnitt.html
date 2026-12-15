@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="querschnitt">
+  <h1>{{ topic.title }}</h1>
+  {% if topic.intro %}
+  <div class="content-section">
+    <p class="lead">{{ topic.intro }}</p>
+  </div>
+  {% endif %}
+
+  {% if mode == 'hygko_wichtig' %}
+    {% for disease in hygko_diseases %}
+    <section class="content-section">
+      <h2>{{ disease.title }}</h2>
+      <ul>
+        {% for fact in disease.facts %}
+        <li class="important-item">
+          {{ fact.text }}
+          {% if fact.quellename %}<div class="note">Quelle: {{ fact.quellename }}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  {% elif mode == 'vergleich' %}
+    <section class="content-section">
+      <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+          <tr>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 2px solid var(--border-color); font-weight: 600;">Krankheit</th>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 2px solid var(--border-color); font-weight: 600;">{{ comparison_header }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in comparison_rows %}
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border-color); font-weight: 500;">{{ row.title }}</td>
+            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border-color);">{{ row.content }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% elif mode == 'sections' %}
+    {% for section in sections %}
+      {% if not section['items'] %}
+      <h2 style="margin-top: 2rem; font-size: 1.8rem; color: var(--text-primary);">{{ section.title }}</h2>
+      {% else %}
+      <section class="content-section">
+        <h2>{{ section.title }}</h2>
+        <ul>
+          {% for item in section['items'] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <section class="content-section">
+      <p>Keine Inhalte verfügbar</p>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,12 +1,9 @@
-# Dependencies
-node_modules/
-.npm-cache/
+# Python
+.venv/
+__pycache__/
 
 # Build outputs
-dist/
-
-# Vite/React dev
-.vite/
+_site/
 
 # R Project
 .Rproj.user
